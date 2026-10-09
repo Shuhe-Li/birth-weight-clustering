@@ -38,7 +38,7 @@ The repository contains:
 
 Our team performed downstream analyses in three birth cohorts: the Exeter Family Study of Childhood Health (EFSOCH) study, the UK Millennium Cohort Study (MCS), and the Japan Environment and Children's Study (JECS). Investigators in two additional cohorts, i.e. the Norwegian Mother, Father and Child Cohort Study (MoBa) and the Born in Guangzhou Cohort Study (BIGCS), performed analyses following supplied analysis plans and returned summary results.
 
-The release will include the executed code for the three locally analysed cohorts, the plans supplied to the other two cohorts, and our code for processing and integrating returned results. Collaborator-executed cohort code is not included. 
+The repository includes the executed code for the three locally analysed cohorts. Collaborator-executed cohort code is not included. 
 
 
 

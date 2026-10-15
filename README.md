@@ -17,7 +17,7 @@ The workflow covers:
 1. Variant selection, allele harmonisation, and preparation of trait association matrices.
 2. Bayesian non-negative matrix factorisation (bNMF) and cluster membership selection. K-means analysis is also included as a validation.
 3. Downstream analyses between cluster pPS and anthropometric measurements in birth cohorts and other outcomes.
-4. Sensitivity analyses and code for generating manuscript tables and figures.
+4. Sensitivity analyses and code for generating manuscript figures.
 
 
 
@@ -29,7 +29,7 @@ The repository contains:
 | --- | --- |
 | scripts/ | Reusable functions for preprocessing, clustering, score analysis, and plotting |
 | notebooks/ | Annotated analyses combining scientific explanations, parameter choices, and calls to functions/ |
-| docs/ | Input specifications, detailed analysis workflow, and cohort analysis plans |
+| docs/ | Input specifications, detailed analysis workflow |
 
 
 
@@ -46,9 +46,9 @@ The repository includes the executed code for the three locally analysed cohorts
 
 The notebooks use **R through a Jupyter R kernel**. The score-generation utility uses **Perl**.
 
-Several GWAS extraction steps call **Unix command-line** tools, including `head`, `tail`, `grep`, `gzip`, `unzip`, and `awk` in the preparation code. **LDlink** pruning also requires network access and a user-supplied API token. 
+Several GWAS extraction steps call **Unix command-line** tools, including `head`, `tail`, `grep`, `gzip`, `unzip`, and `awk` in the preparation code. **LDlinkR** pruning also requires network access and a user-supplied API token. 
 
-Packages directly used by the main clustering notebook include `tidyverse`, `readxl`, `data.table`, `stringr`, `LDlinkR`, `NMF`, `xlsx`, `pheatmap`, `RColorBrewer`, and `NbClust`. Downstream notebooks use additional packages, including `meta`, `metafor`, and cohort-specific data readers. 
+Packages directly used by the main clustering notebook include `tidyverse`, `readxl`, `data.table`, `stringr`, `LDlinkR`, `pheatmap`, `RColorBrewer`, and `NbClust`. Downstream notebooks use additional packages, including `meta`, `metafor`, and cohort-specific data readers. 
 
 Cohort analyses require authorised access to the corresponding inputs. Data availability and access restrictions should be read alongside the manuscript's Data Availability statement.
 

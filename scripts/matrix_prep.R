@@ -1,14 +1,15 @@
-# Function for preparing the non-negative Z-score matrix.
+# Prepare a common scaled Z-score matrix for bNMF and K-means.
 # Adapted from gwas-partitioning/bnmf-clustering
 # https://github.com/gwas-partitioning/bnmf-clustering
 
 prep_z_matrix <- function(z_mat, N_mat,
-                          corr_cutoff = 0.85) {
-  # Given a matrix of z-scores (N_variants x M_traits) and vector of median
-  # sample sizes per trait:
-  # 1) perform final pre-processing steps before bNMF clustering:
+                          corr_cutoff = 0.85, 
+                          expand_nonnegative = TRUE) {
+  # Given aligned variant-by-trait Z-score and sample-size matrices:
+  # 1) perform shared pre-processing before clustering:
   # trait pruning based on correlation, and z-score scaling based on sample size
-  # 2) expand N x M matrix into N x 2M non-negative matrix
+  # 2) optionally expand N x M into N x 2M non-negative values for bNMF.
+  # Set expand_nonnegative=FALSE to retain signed values for K-means.
 
   df_traits <- data.frame(trait = colnames(z_mat))
 
@@ -92,15 +93,20 @@ prep_z_matrix <- function(z_mat, N_mat,
   medN_vec <- apply(N_mat[, colnames(z_mat)], 2, median, na.rm = T)
   z_mat <- z_mat / sqrt(N_mat[, colnames(z_mat)]) * mean(sqrt(medN_vec))
 
-  # Expand into N x 2M non-negative matrix
-  print("Expanding z-score matrix into non-negative matrix (N-variants x 2M-traits)...")
-  z_mat_pos <- z_mat
-  z_mat_pos[z_mat_pos < 0] <- 0
-  colnames(z_mat_pos) <- paste0(colnames(z_mat), "_pos")
-  z_mat_neg <- -z_mat
-  z_mat_neg[z_mat_neg < 0] <- 0
-  colnames(z_mat_neg) <- paste0(colnames(z_mat), "_neg")
-  final_z_mat <- cbind(z_mat_pos, z_mat_neg)
+  if (expand_nonnegative) {
+    # bNMF uses separate positive and negative trait columns.
+    print("Expanding z-score matrix into non-negative matrix (N-variants x 2M-traits)...")
+    z_mat_pos <- z_mat
+    z_mat_pos[z_mat_pos < 0] <- 0
+    colnames(z_mat_pos) <- paste0(colnames(z_mat), "_pos")
+    z_mat_neg <- -z_mat
+    z_mat_neg[z_mat_neg < 0] <- 0
+    colnames(z_mat_neg) <- paste0(colnames(z_mat), "_neg")
+    final_z_mat <- cbind(z_mat_pos, z_mat_neg)
+  } else {
+    # K-means uses the same pruned and scaled traits with their signs intact.
+    final_z_mat <- z_mat
+  }
 
   output <- list(
     final_z_mat = final_z_mat,

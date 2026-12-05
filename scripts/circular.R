@@ -45,8 +45,9 @@ plot_circular_weights <- function(df, title, empty_bar = 1) {
     geom_text(
       data = label_data,
       aes(x = id, y = ifelse(weight > 0, weight + 5, 7),
-          label = name, hjust = hjust),
-      color = "black", fontface = "bold", alpha = 0.7, size = 4,
+          label = name, hjust = hjust,
+          fontface = ifelse(grepl("^Variant", group), "italic", "plain")),
+      color = "black", alpha = 0.7, size = 4,
       angle = label_data$angle, inherit.aes = FALSE
     )
 }

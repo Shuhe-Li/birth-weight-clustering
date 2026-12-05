@@ -71,6 +71,6 @@ Relevant methodological references include:
 
 **Manuscript:** [Full citation and DOI/link]
 
-**Contact:** Dr. Shuhe Li, Graduate Research Assistant, University of Exeter (S.Li7@exeter.ac.uk)
+**Contact:** Shuhe Li, Graduate Research Assistant, University of Exeter (S.Li7@exeter.ac.uk)
 
 

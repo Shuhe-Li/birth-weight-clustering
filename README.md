@@ -10,14 +10,14 @@ and cardiometabolic outcomes in European and East Asian ancestries.
 
 ## Overview
 
-This is a **code-only repository**. Input datasets, cohort summary results, result tables, and generated figures are not distributed. Released notebooks will contain code and explanatory text with saved outputs cleared.
+This is a **code-only repository**. Input datasets, cohort summary results, result tables, and generated figures are not distributed. The notebooks contain code and explanatory text with saved outputs cleared.
 
 The workflow covers:
 
 1. Variant selection, allele harmonisation, and preparation of trait association matrices.
 2. Bayesian non-negative matrix factorisation (bNMF) and cluster membership selection. K-means analysis is also included as a validation.
 3. Downstream analyses between cluster pPS and anthropometric measurements in birth cohorts and other outcomes.
-4. Sensitivity analyses and code for generating manuscript figures.
+4. Sex-stratified cohort models, SHBG follow-up and code for generating manuscript figures.
 
 
 
@@ -28,7 +28,7 @@ The repository contains:
 | Directory | Purpose |
 | --- | --- |
 | scripts/ | Reusable functions for preprocessing, clustering, score analysis, and plotting |
-| notebooks/ | Annotated analyses combining scientific explanations, parameter choices, and calls to functions/ |
+| notebooks/ | Annotated analyses combining scientific explanations, parameter choices, and calls to functions in `scripts/` |
 | docs/ | Input specifications, detailed analysis workflow |
 
 
@@ -38,17 +38,17 @@ The repository contains:
 
 Our team performed downstream analyses in three birth cohorts: the Exeter Family Study of Childhood Health (EFSOCH) study, the UK Millennium Cohort Study (MCS), and the Japan Environment and Children's Study (JECS). Investigators in two additional cohorts, i.e. the Norwegian Mother, Father and Child Cohort Study (MoBa) and the Born in Guangzhou Cohort Study (BIGCS), performed analyses following supplied analysis plans and returned summary results.
 
-The repository includes the executed code for the three locally analysed cohorts. Collaborator-executed cohort code is not included. 
+The repository includes individual-level analyses for EFSOCH and MCS and a summary-statistics analysis for JECS. Collaborator-executed cohort code is not included.
 
 
 
 ## Requirements and use
 
-The notebooks use **R through a Jupyter R kernel**. The score-generation utility uses **Perl**.
+The notebooks use **R through a Jupyter R kernel**. Scoring in EFSOCH and MCS requires `index_bgen` and `perl` on the PATH and an externally supplied `generate_GRS.pl`.
 
-Several GWAS extraction steps call **Unix command-line** tools, including `head`, `tail`, `grep`, `gzip`, `unzip`, and `awk` in the preparation code. **LDlinkR** pruning also requires network access and a user-supplied API token. 
+Several GWAS extraction steps call **Unix command-line** tools, including `head`, `tail`, `grep`, `gzip`, and `unzip` in the preparation code. Variant pruning and the SHBG LD lookup require network access and an LDlink API token set in `LDLINK_TOKEN`.
 
-Packages directly used by the main clustering notebook include `tidyverse`, `readxl`, `data.table`, `stringr`, `LDlinkR`, `pheatmap`, `RColorBrewer`, and `NbClust`. Downstream notebooks use additional packages, including `meta`, `metafor`, and cohort-specific data readers. 
+Across the preprocessing, bNMF and K-means notebooks, the R packages include `tidyverse`, `readxl`, `data.table`, `stringr`, `LDlinkR`, `pheatmap`, `RColorBrewer`, and `NbClust`. Downstream notebooks use additional packages, including `meta`, `metafor`, and cohort-specific data readers.
 
 Cohort analyses require authorised access to the corresponding inputs. Data availability and access restrictions should be read alongside the manuscript's Data Availability statement.
 

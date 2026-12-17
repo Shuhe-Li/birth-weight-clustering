@@ -69,7 +69,8 @@ Relevant methodological references include:
 
 ## Citation and contact
 
-**Manuscript:** [Full citation and DOI/link]
+**Manuscript:** [Li, S., Fragoso-Bargas, N., Feng, J., Naveen, B. G., Jaitner, A., Vaudel, M., Ruth, K. S., Beaumont, R. N., He, J.-R., Johansson, S., Qiu, X., & Freathy, R. M. (2026). Genetic clustering links birth weight-associated loci to distinct childhood growth patterns and later-life cardiometabolic diseases.](https://doi.org/10.64898/2026.12.07.26369818)
+
 
 **Contact:** Shuhe Li, Graduate Research Assistant, University of Exeter (S.Li7@exeter.ac.uk)
 
